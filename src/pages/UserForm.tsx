@@ -5,7 +5,7 @@ const RenderErrorType = ({ type }: {
 }) => {
     let mensaje = ""
     if (type === "required") {
-        mensaje = "el campo es obligatorio"
+        mensaje = "El campo es obligatorio"
     }
     return <span>{mensaje}</span>
 }
@@ -17,7 +17,7 @@ export default function UserForm() {
 
     console.log(watch(getValues()))
     return <form onSubmit={handleSubmit(onsubmit)} style={{ display: "flex", flexDirection: "column" }}>
-        <div style={{ margin: "10px" }}>
+        <div style={{ margin: "10px", display: "flex", flexDirection:"column" }}>
             <input placeholder="Introduce tu nombre" type="text" {...register("name", {
                 required: true,
                 onChange: (e) => setValue("myNameIs", e.target.value)
